@@ -185,6 +185,7 @@ details.alert .theme-code-block [class*='codeBlockTitle'],
   background-color: var(--oraxen-code-background) !important;
 }
 .file-tree summary { cursor: pointer; }
+details.alert > summary { padding-left: 1.5rem; }
 details.alert > summary::before {
   background-color: var(--docusaurus-details-decoration-color);
   border: 0;
@@ -434,11 +435,19 @@ li > p:has(+ .oraxen-tooltip)::after {
   --ifm-transition-fast: 150ms;
 }
 .navbar {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: color-mix(in srgb, var(--ifm-background-color) 80%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 0;
-  box-shadow: none;
 }
 .navbar-sidebar__backdrop {
   background-color: rgba(0, 0, 0, .4);
@@ -446,6 +455,7 @@ li > p:has(+ .oraxen-tooltip)::after {
   -webkit-backdrop-filter: blur(4px);
 }
 .navbar-sidebar, .footer { border: 0; box-shadow: none; }
+.navbar-sidebar__back { display: none; }
 .dropdown__menu {
   border: 0;
   box-shadow: none;

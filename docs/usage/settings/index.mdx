@@ -11,7 +11,7 @@ import { Details } from '@site/src/components/Compat'
 
 Oraxen is managed through the <code>/oraxen</code> root command. It also includes the <code>/o</code> and <code>/oxn</code> aliases. Most subcommands are for administrators. Players can use commands to browse items and glyphs or toggle HUDs.
 
-Settings are stored in <code>plugins/Oraxen/settings.yml</code>.
+Use <code>plugins/Oraxen/settings.yml</code> for plugin settings and <code>plugins/Oraxen/inventory.yml</code> for the item browser.
 
 <PluginFileTree
   initialTreeData={[
@@ -26,6 +26,10 @@ Settings are stored in <code>plugins/Oraxen/settings.yml</code>.
             {
               id: "plugins/Oraxen/settings.yml",
               name: "settings.yml",
+            },
+            {
+              id: "plugins/Oraxen/inventory.yml",
+              name: "inventory.yml",
             }
           ]
         }
@@ -51,7 +55,7 @@ debug: false
 <Details>
 <summary id="general"><strong>🧩 <code>general</code></strong></summary>
 
-Controls language, update checks, automatic settings updates, the first-run message, and MiniMessage formatting.
+Controls language, update checks, automatic settings updates, the first-run message and default files.
 
 ```yaml
 general:
@@ -64,55 +68,62 @@ general:
     paper-config: true
   introduction:
     enabled: true
-    console-sent: false
-  formatting:
-    inventory-titles: true
-    titles: true
-    subtitles: true
-    action-bar: true
-    anvil: true
-    signs: true
-    chat: true
-    books: true
-```
-
-<code>general.language</code> selects the message language. If the language file doesn't exist, Oraxen logs a warning and uses English.<br />
-<code>general.update-checker.enabled</code> checks for Oraxen updates and notifies players with <code>oraxen.update.notify</code> when they join.<br />
-<code>general.update-checker.interval</code> sets the time between checks. Use a number followed by <code>s</code>, <code>m</code>, <code>h</code>, or <code>d</code>. The minimum is <code>10m</code>.<br />
-<code>general.auto-update.settings</code> updates `settings.yml` with current options when Oraxen starts.<br />
-<code>general.auto-update.paper-config</code> updates <code>paper-global.yml</code> to disable block updates for custom blocks.<br />
-<code>general.introduction.enabled</code> controls the first-run welcome message.<br />
-<code>general.introduction.console-sent</code> records whether Oraxen has shown the welcome message in the console.<br />
-<code>general.formatting</code> controls MiniMessage formatting for inventory titles, titles, subtitles, action bars, anvils, signs, chat, and books. Legacy color codes such as <code>&amp;c</code> are not supported.
-</Details>
-
-<Details>
-<summary id="configuration"><strong>🛠️ <code>configuration</code></strong></summary>
-
-Controls default file generation, automatic item model-data assignment, and the fallback item used for invalid item configs.
-
-```yaml
-configuration:
   defaults:
     assets: true
     configs: true
-  items:
-    model-data:
-      skipped-numbers: []
-      disable-automatic: false
-    fallback:
-      material: PODZOL
-      exclude-from-inventory: false
-      inject-id: false
 ```
 
-<code>configuration.defaults.assets</code> generates Oraxen default resource-pack assets.<br />
-<code>configuration.defaults.configs</code> generates Oraxen default item and glyph configs.<br />
-<code>configuration.items.model-data.skipped-numbers</code> reserves CustomModelData values for other uses. Entries can be numbers or ranges such as <code>1-4</code>.<br />
-<code>configuration.items.model-data.disable-automatic</code> disables automatic CustomModelData assignment.<br />
-<code>configuration.items.fallback.material</code> sets the material used when an item config cannot be loaded.<br />
-<code>configuration.items.fallback.exclude-from-inventory</code> hides the fallback item from the inventory menu.<br />
-<code>configuration.items.fallback.inject-id</code> adds the Oraxen item ID tag to the fallback item.
+<code>general.language</code> selects the message language, for example <code>english</code> or <code>pt-BR</code>. If the language file doesn't exist, Oraxen logs a warning and uses English.<br />
+<code>general.update-checker.enabled</code> checks for Oraxen updates and notifies players with <code>oraxen.update.notify</code> when they join.<br />
+<code>general.update-checker.interval</code> sets the time between checks. Use a number followed by <code>s</code>, <code>m</code>, <code>h</code>, or <code>d</code>. The minimum is <code>10m</code>.<br />
+<code>general.auto-update.settings</code> saves settings and menu updates on startup. Set it to <code>false</code> to apply changes in memory only.<br />
+<code>general.auto-update.paper-config</code> updates <code>paper-global.yml</code> to disable block updates for custom blocks.<br />
+<code>general.introduction.enabled</code> controls the first-run welcome message.<br />
+<code>general.defaults.assets</code> generates Oraxen default resource-pack assets.<br />
+<code>general.defaults.configs</code> generates Oraxen default item and glyph configs.<br />
+</Details>
+
+<Details>
+<summary id="formatting"><strong><code>formatting</code></strong></summary>
+
+```yaml
+formatting:
+  inventory-titles: true
+  titles: true
+  subtitles: true
+  action-bar: true
+  anvil: true
+  signs: true
+  chat: true
+  books: true
+  scoreboard: true
+  tablist: true
+```
+
+Formatting uses MiniMessage. Disable individual entries if another plugin handles that text. Scoreboard and tablist formatting require Paper 1.21.4 or above.
+</Details>
+
+<Details>
+<summary id="items"><strong><code>items</code></strong></summary>
+
+Controls automatic item model-data assignment and the fallback item for invalid item configs.
+
+```yaml
+items:
+  model-data:
+    skipped-numbers: []
+    disable-automatic: false
+  fallback:
+    material: PODZOL
+    exclude-from-inventory: false
+    inject-id: false
+```
+
+<code>items.model-data.skipped-numbers</code> reserves CustomModelData values for other uses. Entries can be numbers or ranges such as <code>1-4</code>.<br />
+<code>items.model-data.disable-automatic</code> disables automatic CustomModelData assignment.<br />
+<code>items.fallback.material</code> sets the material used when an item config cannot be loaded.<br />
+<code>items.fallback.exclude-from-inventory</code> hides the fallback item from the inventory menu.<br />
+<code>items.fallback.inject-id</code> adds the Oraxen item ID tag to the fallback item.
 </Details>
 
 <Details>
@@ -137,8 +148,7 @@ Controls the custom armor system and its component or trim settings.
 
 ```yaml
 custom-armor:
-  type: COMPONENT
-  auto-select-type: true
+  type: AUTO
   disable-leather-repair: true
   component:
     auto-assign-component: true
@@ -147,9 +157,9 @@ custom-armor:
     auto-assign-settings: true
 ```
 
-<code>custom-armor.type</code> selects <code>COMPONENT</code>, <code>TRIMS</code>, or <code>NONE</code>.<br />
-<code>custom-armor.auto-select-type</code> chooses a supported armor type for the server version.<br />
-<code>custom-armor.disable-leather-repair</code> requires a copy of the custom armor piece instead of leather for repairs.<br />
+<code>custom-armor.type</code> defaults to <code>AUTO</code>. It selects <code>COMPONENT</code> on Minecraft 1.21.2 and above and <code>TRIMS</code> on earlier versions. You can also select either type directly or use <code>NONE</code>.<br />
+<code>custom-armor.equip-event-bypass</code> overrides which blocks skip the equip event on right-click. Omit it to use Oraxen's interactive block check, list materials such as <code>[CHEST, BARREL]</code> or use <code>[]</code> to skip none.<br />
+<code>custom-armor.disable-leather-repair</code> requires matching armor for repairs on Minecraft versions before 1.21.2.<br />
 <code>custom-armor.component.auto-assign-component</code> assigns the equippable-model component unless the item config specifies one.<br />
 <code>custom-armor.trims.material-replacement</code> selects the vanilla armor material used for trim-based armor. Valid values are <code>CHAINMAIL</code>, <code>IRON</code>, <code>GOLD</code>, <code>DIAMOND</code>, <code>NETHERITE</code>, and <code>LEATHER</code>.<br />
 <code>custom-armor.trims.auto-assign-settings</code> assigns the trim and item flag unless the item config specifies them.
@@ -163,27 +173,27 @@ Controls when Oraxen updates items and placed furniture to match their item conf
 ```yaml
 updater:
   items:
-    update-items: true
+    enabled: true
     update-tile-entity-contents: true
     update-entity-contents: true
     override-renamed-items: false
     override-item-lore: false
     update-on-reload: true
   furniture:
-    update-furniture: true
+    enabled: true
     update-on-reload: false
     update-on-load: false
     experimental-type-update: false
     experimental-fix-broken: false
 ```
 
-<code>updater.items.update-items</code> updates player inventory items when players join.<br />
+<code>updater.items.enabled</code> controls updates on join, pickup, load and reload.<br />
 <code>updater.items.update-tile-entity-contents</code> updates items in loaded block inventories such as chests and furnaces.<br />
 <code>updater.items.update-entity-contents</code> updates items held by loaded entities such as item frames and mobs.<br />
 <code>updater.items.override-renamed-items</code> also updates items renamed by players.<br />
 <code>updater.items.override-item-lore</code> replaces item lore with the configured lore.<br />
 <code>updater.items.update-on-reload</code> updates online players after <code>/oraxen reload items</code> or <code>/oraxen reload all</code>.<br />
-<code>updater.furniture.update-furniture</code> keeps placed furniture synced with its item config.<br />
+<code>updater.furniture.enabled</code> keeps placed furniture synced with its item config.<br />
 <code>updater.furniture.update-on-reload</code> updates furniture after item or full reloads.<br />
 <code>updater.furniture.update-on-load</code> updates furniture when its entity loads.<br />
 <code>updater.furniture.experimental-type-update</code> enables furniture type updates.<br />
@@ -199,9 +209,14 @@ Controls resource-pack generation, imports, hosting, delivery, and pack-status a
 
 ```yaml
 pack:
+  output:
+    location: "plugins/Oraxen/pack/pack.zip"
+    unprotected-location: ""
+    excluded-file-extensions: []
+    compression: BEST_COMPRESSION
+    comment: "My server pack"
   generation:
     generate: true
-    unprotected-location: ""
     mcmeta: true
     multi-version-packs: false
     model-definitions: true
@@ -216,33 +231,35 @@ pack:
       type: SPRITE
       exclude-malformed-from-atlas: true
   verification: true
-  excluded-file-extensions: []
-  compression: BEST_COMPRESSION
   protection:
+    replacement: false
     size-spoofing: false
     obfuscation:
       type: NONE
-  comment: "The content of this texture pack belongs to the owner of the Oraxen plugin."
 ```
 
 <code>pack.generation.generate</code> enables resource-pack generation. Oraxen replaces each pack ZIP only after it builds successfully. If a ZIP fails to build, Oraxen keeps the previous ZIP and download URL and skips its upload. With <code>multi-version-packs</code> enabled, this applies to each version pack separately.<br />
-<code>pack.generation.unprotected-location</code> optionally writes an unprotected, unobfuscated ZIP after pack generation and before obfuscation. Oraxen does not upload or send this export to players. Relative paths use the server working folder, and Oraxen creates parent folders as needed. Keep the output outside <code>plugins/Oraxen/pack</code> so Oraxen does not import it on a later build.<br />
+<code>pack.output.location</code> sets the path of the generated pack ZIP.<br />
+<code>pack.output.unprotected-location</code> optionally writes an unprotected, unobfuscated ZIP after pack generation and before obfuscation. Oraxen does not upload or send this export to players. Relative paths use the server working folder, and Oraxen creates parent folders as needed. Keep the output outside <code>plugins/Oraxen/pack</code> so Oraxen does not import it on a later build.<br />
 <code>pack.generation.mcmeta</code> generates <code>pack.mcmeta</code> and overlay entries. Disable it to use the file in <code>plugins/Oraxen/pack</code> as supplied and manage overlays yourself.<br />
 <code>pack.generation.multi-version-packs</code> creates separate packs for clients on Minecraft 1.20 through 1.21.3 and clients on 1.21.4 and above. ViaVersion detects each client version. Without ViaVersion, players receive the server-version pack. Use an upload type other than self-host.<br />
 <code>pack.generation.model-definitions</code> generates modern item definitions for Minecraft 1.21.4 and above. Oraxen uses legacy item model overrides for clients that do not support item definitions.<br />
 <code>pack.generation.model-data.float</code> selects models with <code>custom_model_data.floats[0]</code> and also sets integer CustomModelData. Items must define <code>pack.custom_model_data</code>.<br />
 <code>pack.generation.model-data.ids</code> selects models with a string such as <code>oraxen:item_id</code> in <code>custom_model_data.strings[0]</code>. Items must define <code>pack.custom_model_data</code>.<br />
-Enable at most one of <code>model-data.float</code> and <code>model-data.ids</code>. Both write to the same vanilla item-definition files.<br />
+When both options are enabled, Minecraft checks the ID first, then the float value, then the vanilla model.<br />
+<code>pack.generation.display</code> accepts optional JSON strings for <code>shield</code>, <code>bow</code> and <code>crossbow</code>. Omit an entry to use its bundled transforms.<br />
 <code>pack.generation.predicates</code> generates legacy item model overrides on Minecraft 1.21.4 and above for tools that read those files.<br />
 <code>pack.generation.fix-force-unicode-glyphs</code> fixes glyphs that do not display when Force Unicode is enabled.<br />
 <code>pack.generation.auto-generated-models-follow-texture-path</code> places generated models under the source texture path.<br />
 <code>pack.generation.atlas.generate</code> generates texture atlas files. <code>pack.generation.atlas.type</code> selects <code>SPRITE</code> or <code>folder</code> mode. <code>pack.generation.atlas.exclude-malformed-from-atlas</code> omits malformed textures from the atlas.<br />
 <code>pack.verification</code> checks textures and models for valid resource-pack formatting.<br />
-<code>pack.excluded-file-extensions</code> lists file extensions omitted from the final ZIP.<br />
-<code>pack.compression</code> sets the ZIP compression level. Valid values are <code>NO_COMPRESSION</code>, <code>BEST_SPEED</code>, <code>DEFAULT_COMPRESSION</code>, and <code>BEST_COMPRESSION</code>, in any case. The default is <code>BEST_COMPRESSION</code>. An invalid value logs a warning and uses <code>BEST_COMPRESSION</code>.<br />
+<code>pack.output.excluded-file-extensions</code> lists file extensions omitted from the final ZIP.<br />
+<code>pack.output.compression</code> sets the ZIP compression level. Valid values are <code>NO_COMPRESSION</code>, <code>BEST_SPEED</code>, <code>DEFAULT_COMPRESSION</code>, and <code>BEST_COMPRESSION</code>, in any case. The default is <code>BEST_COMPRESSION</code>. An invalid value logs a warning and uses <code>BEST_COMPRESSION</code>.<br />
+<code>pack.protection.replacement</code> writes JSON keys and string values as Unicode escapes in the pack players download. It defaults to <code>false</code>.<br />
 <code>pack.protection.size-spoofing</code> spoofs entry sizes in the ZIP sent to clients to discourage ordinary extraction. It is disabled by default. This obfuscation is not encryption and does not affect the readable <code>unprotected-location</code> export.<br />
 <code>pack.protection.obfuscation.type</code> selects <code>NONE</code>, <code>SIMPLE</code>, or <code>FULL</code>. <code>SIMPLE</code> renames resource paths. <code>FULL</code> also renames namespaces.<br />
-<code>pack.comment</code> sets the ZIP archive comment.
+See the <a href="/usage/settings/protection">Protection</a> page for details on path obfuscation, replacement, size spoofing, experimental texture scrambling, and unprotected exports.<br />
+<code>pack.output.comment</code> sets the ZIP archive comment.
 
 ### Import
 
@@ -334,13 +351,12 @@ pack:
     mode: JOIN
     timeout: 30s
     exclude: []
-    delay: -1
+    delay: 0s
     mandatory: true
     disable:
       movement: true
       damage: true
     prompt: "Accept the pack to enjoy the Oraxen experience"
-    layer: ""
 ```
 
 <code>pack.dispatch.send</code> sends the pack to players.<br />
@@ -351,9 +367,11 @@ pack:
 <code>pack.dispatch.mandatory</code> makes the pack required.<br />
 <code>pack.dispatch.disable.movement</code> freezes player movement while the pack loads. <code>pack.dispatch.disable.damage</code> prevents damage during that time.<br />
 <code>pack.dispatch.prompt</code> sets the prompt shown with the pack request.<br />
-<code>pack.dispatch.layer</code> sets the pack layer. Use a nonempty value to keep resource packs sent by your proxy from being cleared.
+On Minecraft 1.20.3 and above, Oraxen replaces its previous pack and keeps packs sent by your proxy.
 
 ### Receive
+
+Add only the statuses you want to handle. Oraxen skips missing actions. The default configuration plays the welcome sound after the pack loads.
 
 ```yaml
 pack:
@@ -367,62 +385,21 @@ pack:
           volume: 1.0
           pitch: 1.0
         delay: 5
-        message:
-          enabled: false
-          type: ACTION_BAR
-          content: ResourcePack loaded
-        commands:
-          console: []
-          player: []
-          opped-player: []
-    accepted:
-      actions:
-        message:
-          enabled: false
-          type: ACTION_BAR
-          content: ResourcePack accepted
-        commands:
-          console: []
-          player: []
-          opped-player: []
+```
+
+For example, add a chat message and optional commands when a player declines the pack.
+
+```yaml
+pack:
+  receive:
     denied:
       actions:
         message:
-          enabled: false
+          enabled: true
           type: CHAT
-          content: You refused the ResourcePack
+          content: "<red>Please accept the resource pack."
         commands:
-          console: []
-          player: []
-          opped-player: []
-    failed-download:
-      actions:
-        commands:
-          console: []
-          player: []
-          opped-player: []
-    failed-reload:
-      actions:
-        commands:
-          console: []
-          player: []
-          opped-player: []
-    downloaded:
-      actions:
-        commands:
-          console: []
-          player: []
-          opped-player: []
-    invalid-url:
-      actions:
-        commands:
-          console: []
-          player: []
-          opped-player: []
-    discarded:
-      actions:
-        commands:
-          console: []
+          console: ["say %p% declined the pack"]
           player: []
           opped-player: []
 ```
@@ -436,45 +413,40 @@ Supported statuses are <code>loaded</code>, <code>accepted</code>, <code>denied<
 </Details>
 
 <Details>
-<summary id="utils"><strong>⚙️ <code>utils</code></strong></summary>
-
-Controls recipe behavior, scoreboard and tablist display, armor-equip exclusions, and vanilla display transforms.
+<summary id="recipes"><strong><code>recipes</code></strong></summary>
 
 ```yaml
-utils:
-  hide:
-    scoreboard:
-      numbers: false
-      background: false
-    tablist:
-      background: false
-  recipes:
-    reset: true
-    add-to-book: true
-  armor-equip-event-bypass:
-    - FURNACE
-    - CHEST
+recipes:
+  reset: true
+  add-to-book: true
 ```
 
-<code>utils.hide.scoreboard.numbers</code> hides scoreboard numbers.<br />
-<code>utils.hide.scoreboard.background</code> hides the scoreboard background on supported Minecraft versions.<br />
-<code>utils.hide.tablist.background</code> hides the tablist background on supported Minecraft versions.<br />
-<code>utils.recipes.reset</code> resets Oraxen recipes when the plugin reloads. With <code>true</code>, Oraxen removes a broken recipe until you fix it. With <code>false</code>, Oraxen keeps its last working version.<br />
-<code>utils.recipes.add-to-book</code> adds permitted recipes to player recipe books when players join and for online players after <code>/oraxen reload recipes</code>. Recipes with <code>unlock-on-join: false</code> are skipped.<br />
-<code>utils.armor-equip-event-bypass</code> lists blocks that do not trigger armor equipping when right-clicked.<br />
-<code>utils.display.shield</code>, <code>utils.display.bow</code>, and <code>utils.display.crossbow</code> set vanilla display transforms used by custom shields, bows, and crossbows.
+<code>recipes.reset</code> removes recipes that fail to reload. Set it to <code>false</code> to keep the last working version.<br />
+<code>recipes.add-to-book</code> adds permitted recipes to player recipe books when players join and for online players after <code>/oraxen reload recipes</code>. Recipes with <code>unlock-on-join: false</code> are skipped.<br />
+</Details>
+
+<Details>
+<summary id="scoreboard"><strong><code>scoreboard</code></strong></summary>
+
+```yaml
+scoreboard:
+  numbers: false
+  background: false
+```
+
+<code>scoreboard.numbers</code> hides scoreboard numbers.<br />
+<code>scoreboard.background</code> hides the scoreboard background on supported Minecraft versions.<br />
 </Details>
 
 <Details>
 <summary id="inventory"><strong>🗂️ <code>inventory</code></strong></summary>
 
-Configures the item browser GUI opened with Oraxen commands.
+Edit <code>plugins/Oraxen/inventory.yml</code> to configure the item browser.
 
 ```yaml
 inventory:
   title: "<shift:-18><glyph:menu_items><shift:-193>"
   rows: 6
-  slots: 45
   previous-page-icon: arrow_previous_icon
   next-page-icon: arrow_next_icon
   exit-icon: exit_icon
@@ -487,7 +459,7 @@ inventory:
 ```
 
 <code>inventory.title</code> sets the main browser title.<br />
-<code>inventory.rows</code> sets the number of GUI rows. <code>inventory.slots</code> sets the number of item slots per page.<br />
+<code>inventory.rows</code> controls the height of the main menu and category pages. Use 2 to 6 rows. The last row holds navigation. Five rows leave 36 slots per page. Set <code>inventory.slots</code> to limit each page to fewer items.<br />
 <code>inventory.previous-page-icon</code>, <code>inventory.next-page-icon</code>, and <code>inventory.exit-icon</code> set the navigation icons. Each accepts an Oraxen item ID or a vanilla material.<br />
 <code>inventory.layout</code> defines category buttons. Each category can set <code>slot</code>, <code>icon</code>, <code>name</code>, and <code>title</code>.
 </Details>

@@ -9,7 +9,7 @@ import { Callout } from '@site/src/components/Compat'
 
 ### Can I Disable The Default Assets And Configs Oraxen Comes With?
 
-Yes. Default configs are controlled by `configuration.defaults.configs` in `settings.yml` and can be removed with `/oraxen remove-defaults`. Default assets are controlled by `configuration.defaults.assets`. For the default assets and branding we have a dedicated tutorial <Highlight color="#2E8B57" to="usage/tutorials/d017g">**here**</Highlight>.
+Yes. Default configs are controlled by `general.defaults.configs` in `settings.yml` and can be removed with `/oraxen remove-defaults`. Default assets are controlled by `general.defaults.assets`. For the default assets and branding we have a dedicated tutorial <Highlight color="#2E8B57" to="usage/tutorials/d017g">**here**</Highlight>.
 
 ### Can I Use Oraxen Items In Custom Recipes?
 Yes, Oraxen items can be used in both vanilla crafting recipes and custom recipes. You can reference Oraxen items in recipe configurations using their item IDs. Check the recipes documentation for detailed examples.
@@ -58,12 +58,11 @@ pack:
 general:
   auto-update:
     settings: false
-utils:
-  recipes:
-    reset: false
+recipes:
+  reset: false
 updater:
   items:
-    update-items: false
+    enabled: false
 ```
 
 These settings stop Oraxen from generating, uploading, or sending a resource pack. They also disable automatic settings updates, recipe resets, and item updates. Item mechanics remain available.

@@ -85,7 +85,7 @@ Recipe inputs and results support several item formats.
 </Callout>
 
 <Callout type="note">
-  Create `disabled.yml` manually in `plugins/Oraxen/recipes/` when `configuration.defaults.configs` is `false`.
+  Create `disabled.yml` manually in `plugins/Oraxen/recipes/` when `general.defaults.configs` is `false`.
 </Callout>
 
 ## Recipe Groups
@@ -467,7 +467,7 @@ Oraxen attempts to remove each listed recipe whenever recipes load or reload.
 
 <Callout type="warning">
   Oraxen logs a broken recipe and skips it while the other recipes load. A duplicate recipe name is also logged and skipped. YAML syntax errors, an unknown recipe file, or a broken `tags.yml` or `disabled.yml` cancel the reload and keep the old recipes.<br />
-  With the default `utils.recipes.reset: true`, a broken recipe stays removed until you fix it. With `false`, Oraxen keeps its last working version.
+  With the default `recipes.reset: true`, a broken recipe stays removed until you fix it. With `false`, Oraxen keeps its last working version.
 </Callout>
 
 <Callout type="note">

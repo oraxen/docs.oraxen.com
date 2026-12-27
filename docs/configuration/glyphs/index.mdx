@@ -64,6 +64,28 @@ Glyphs are configured in `.yml` files in the `plugins/Oraxen/glyphs` folder.
 ### Additional Properties
 
 <details>
+<summary id="template"><strong>Template</strong></summary>
+
+Use `template` to share `height`, `ascent`, and `font` across glyphs. The template can be in any YAML file under `plugins/Oraxen/glyphs/`. Values on the glyph take priority.
+
+```yaml
+rank_icon_base:
+  height: 8
+  ascent: 7
+  font: "oraxen:ranks"
+
+rank_admin:
+  template: rank_icon_base
+  texture: ranks/admin.png
+  ascent: 6
+```
+
+`rank_admin` uses height `8`, ascent `6`, and the `oraxen:ranks` font. Oraxen skips `rank_icon_base` when generating glyphs because it has no texture, bitmap, or reference.
+
+You can also use an existing glyph as a template. Each glyph keeps its own texture and `char`. If you omit `char`, Oraxen assigns one.
+</details>
+
+<details>
 <summary id="font"><strong>🔤 Font</strong></summary>
 
 Chooses the font file that contains the glyph's provider.

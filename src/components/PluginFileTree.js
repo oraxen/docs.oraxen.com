@@ -12,7 +12,9 @@ function Branch({nodes}) {
               summary={<summary title={node.hoverText}>📁 {node.name}</summary>}>
               <Branch nodes={node.children} />
             </Details>
-          ) : <span title={node.hoverText}>📄 {node.name}</span>}
+          ) : (
+            <span title={node.hoverText}>{node.children ? '📁' : '📄'} {node.name}</span>
+          )}
         </li>
       ))}
     </ul>

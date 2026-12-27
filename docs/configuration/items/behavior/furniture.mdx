@@ -328,6 +328,9 @@ my_furniture:
               executor: CONSOLE
               condition: 'player.hasPermission("myserver.furniture.use")'
               cooldown: 1s
+            - appearance: 'custom:block/lamp_on'
+              condition: 'player.hasPermission("myserver.furniture.use")'
+              cooldown: 1s
             - message: '<green>Hi <Player>!'
               conditions:
                 - 'player.hasPermission("myserver.furniture.use")'
@@ -351,6 +354,24 @@ Add each action to the event's `actions` list. Oraxen runs them in order.
 Use `command` to run a command. Set `executor` to `PLAYER`, `CONSOLE`, or `OP-PLAYER`. The default is `PLAYER`.
 
 Use `message` to send MiniMessage text to the player. `<Player>`, `<player>`, and `<PLAYER>` insert the player's name. PlaceholderAPI placeholders work when PlaceholderAPI is installed.
+
+Use `appearance` to change the model of one piece of placed furniture without respawning it. It works with `click`, `place`, and `sit` events. Use a single path to select a specific model. In the example above, a player with the required permission can right-click the furniture to show the model from `assets/custom/models/block/lamp_on.json`, up to once per second. Rebuild the resource pack after adding or changing a model path.
+
+To cycle through models, list them directly under `appearance`. This example goes under `mechanics.furniture`.
+
+```yaml
+events:
+  - trigger: click
+    type: RIGHT
+    actions:
+      - appearance:
+          - 'custom:block/lamp_off'
+          - 'custom:block/lamp_on'
+          - 'custom:block/lamp_dim'
+        cooldown: 1s
+```
+
+Each right-click advances that lamp to the next model. After `lamp_dim`, the lamp returns to `lamp_off`. If the current model is outside the list, the first click selects `lamp_off`. Remove `lamp_dim` to toggle between off and on.
 
 Use `java` to run Java statements. Use YAML's `|` to write multiple lines. `player` and `server` are available without `#`. Put `java`, `command`, and `message` in separate action entries. Oraxen compiles the code when it loads items and skips actions that fail to compile.
 

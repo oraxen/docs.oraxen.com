@@ -9,10 +9,7 @@ import { Callout, Details } from '@site/src/components/Compat'
 
 ## Overview
 Components define modern vanilla item behavior in Oraxen, such as food values, durability, equipping, stack size, cooldowns, and custom tooltip or model settings.
-
-<Callout type="tip">
-  Couldn't find the component you need? Oraxen supports all vanilla and custom components. Learn more <Highlight color="#FFA500" to="#generic">**here**</Highlight>.
-</Callout>
+Oraxen supports all vanilla and custom components. Learn more <Highlight color="#FFA500" to="#generic">**here**</Highlight>.
 
 ## Configuration
 Components are configured per item in `.yml` files inside the `plugins/Oraxen/items` folder.
@@ -85,7 +82,7 @@ myitem:
   components:
     enchantment_glint_override: true
 ```
-	
+
 **Fields**<br />
 `true` - Forces glint to appear.<br />
 `false` - Forces glint to disappear, even when the item is enchanted.
@@ -95,18 +92,19 @@ myitem:
 </Details>
 
 <Details>
-<summary id="fire_resistant"><strong>🔥 `fire_resistant`</strong></summary>
+<summary id="rarity"><strong>`rarity`</strong></summary>
 
-Makes the item immune to fire and lava damage when dropped.<br />
+Sets the default name color. Choose `common`, `uncommon`, `rare`, or `epic`. An explicit name color overrides the rarity color.
 
 ```yaml
 myitem:
+  material: PAPER
   components:
-    fire_resistant: true
+    rarity: epic
 ```
 
 **Minecraft version**<br />
-`1.20.5+`
+`1.21.2+`
 </Details>
 
 <Details>
@@ -151,18 +149,23 @@ myitem:
 </Details>
 
 <Details>
-<summary id="hide_tooltip"><strong>🙈 `hide_tooltip`</strong></summary>
+<summary id="tooltip_display"><strong>`tooltip_display`</strong></summary>
 
-Hides the item's tooltip entirely.<br />
+Hides selected tooltip lines without changing what the item does. This sword keeps its attack damage and speed bonuses.
 
 ```yaml
 myitem:
+  material: IRON_SWORD
   components:
-    hide_tooltip: true
+    tooltip_display:
+      hidden_components:
+        - minecraft:attribute_modifiers
 ```
 
+To hide the entire tooltip, set `hide_tooltip: true` inside `tooltip_display`. On Minecraft `1.20.5` through `1.21.4`, put `hide_tooltip: true` directly under `components`.
+
 **Minecraft version**<br />
-`1.20.5+`
+`1.21.5+`
 </Details>
 
 <Details>
@@ -203,7 +206,7 @@ myitem:
 <Details>
 <summary id="food"><strong>🍖 `food`</strong></summary>
 
-Makes the item behave like food and defines how much hunger and saturation it restores.<br />
+Sets how much hunger and saturation the item restores. On Minecraft `1.21.2+`, also add [`consumable`](#consumable) if the base material cannot already be consumed.
 
 ```yaml
 myitem:
@@ -407,7 +410,7 @@ myitem:
 `1.21+`
 
 **Fields**<br />
-`show_in_tooltip` controls whether the song appears in the tooltip. When the section is present and the key is omitted, it is treated as `false` and the tooltip line is hidden.<br />
+`show_in_tooltip` controls whether the song appears in the tooltip. Set it to `false` to hide the song title.<br />
 `song_key` is the namespaced song key.
 
 **Format**<br />
@@ -434,14 +437,17 @@ myitem:
 </Details>
 
 <Details>
-<summary id="item_model"><strong>🖼️ `item_model`</strong></summary>
+<summary id="repairable"><strong>`repairable`</strong></summary>
 
-Sets a custom item model resource location through the component system.<br />
+Sets which ingredients can repair the item in an anvil. This sword takes amethyst shards for repairs.
 
 ```yaml
 myitem:
+  material: IRON_SWORD
   components:
-    item_model: "oraxen:weapons/flame_blade"
+    repairable:
+      items:
+        - minecraft:amethyst_shard
 ```
 
 **Minecraft version**<br />
@@ -449,30 +455,37 @@ myitem:
 </Details>
 
 <Details>
-<summary id="generic"><strong>➕ `generic`</strong></summary>
+<summary id="glider"><strong>`glider`</strong></summary>
 
-Allows you to use Minecraft components that are not specifically handled by Oraxen. Only components written as a YAML section are passed through. Scalar or list values, such as `enchantable: 15` or `glider: true`, are silently skipped.<br />
-
-```yaml
-myitem:
-  components:
-    repairable:
-      items:
-        - minecraft:diamond
-```
+Lets the wearer glide like they would with elytra. Use a chestplate or set the [equipment slot](#equippable) to `CHEST`.
 
 ```yaml
 myitem:
+  material: LEATHER_CHESTPLATE
   components:
-    custom_component:
-      some_property: value
-      another_property: 123
+    glider: true
 ```
-
-A full list of all supported components can be found <Highlight color="#1877F2" to="https://minecraft.wiki/w/Item_components">**here**</Highlight>.
 
 **Minecraft version**<br />
-`1.21.3+`
+`1.21.2+`
+</Details>
+
+<Details>
+<summary id="enchantable"><strong>`enchantable`</strong></summary>
+
+Sets the enchantability value used by the enchanting table. Higher values improve the odds of stronger enchantments.
+
+```yaml
+myitem:
+  material: IRON_SWORD
+  components:
+    enchantable: 20
+```
+
+To block enchanting, set [`enchantable: false`](./properties.mdx#enchantable) at the item level.
+
+**Minecraft version**<br />
+`1.21.2+`
 </Details>
 
 <Details>
@@ -494,6 +507,39 @@ myitem:
 `1.21.5+`
 </Details>
 
+<Details>
+<summary id="unset_components"><strong>`unset_components`</strong></summary>
+
+Removes components inherited from the base material. This example keeps the appearance of an apple but prevents players from eating it.
+
+```yaml
+myitem:
+  material: APPLE
+  components:
+    unset_components:
+      - minecraft:food
+      - minecraft:consumable
+```
+
+**Minecraft version**<br />
+`1.21.2+`
+</Details>
+
+<span id="generic" />
+
+## Other vanilla components
+
+On Minecraft `1.21.2+`, put the component key directly under `components`. Match the value to the [vanilla item component format](https://minecraft.wiki/w/Item_components) for your server version. Oraxen accepts single values, lists, and YAML sections. You can omit the `minecraft:` prefix on component keys.
+
+For example, `damage` sets the durability the item has already lost. This pickaxe starts with 25 points of wear.
+
+```yaml
+myitem:
+  material: IRON_PICKAXE
+  components:
+    damage: 25
+```
+
 ## Example
 
 ```yaml
@@ -502,7 +548,6 @@ myitem:
   material: BREAD
   components:
     max_stack_size: 16
-    fire_resistant: false
     food:
       nutrition: 8
       saturation: 9.6
@@ -519,5 +564,4 @@ myitem:
       seconds: 1.0
       group: "food_items"
     tooltip_style: "oraxen:food/meal"
-    item_model: "oraxen:food/travelers_meal"
 ```

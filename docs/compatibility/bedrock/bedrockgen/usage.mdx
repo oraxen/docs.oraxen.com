@@ -60,17 +60,17 @@ With Geyser on the same machine the address is `127.0.0.1`, and with several Gey
 ## Conversion
 
 <Callout type="important">
-  Use Oraxen's `pack.generation.unprotected-location` export with BedrockGen's custom input command. This lets Oraxen keep protecting and obfuscating the pack it sends to players.
+  Use Oraxen's `pack.output.unprotected-location` export with BedrockGen's custom input command. This lets Oraxen keep protecting and obfuscating the pack it sends to players.
 </Callout>
 
 <Steps>
 ### Export a pack for BedrockGen
 
-Open `plugins/Oraxen/settings.yml` and set `pack.generation.unprotected-location` to a ZIP path outside `plugins/Oraxen/pack`. Relative paths use the server working folder. Oraxen writes this readable export after pack generation and before obfuscation. It does not upload or send the export to players.
+Open `plugins/Oraxen/settings.yml` and set `pack.output.unprotected-location` to a ZIP path outside `plugins/Oraxen/pack`. Relative paths use the server working folder. Oraxen writes this readable export after pack generation and before obfuscation. It does not upload or send the export to players.
 
 ```yaml
 pack:
-  generation:
+  output:
     unprotected-location: "./.output/oraxen-unprotected.zip"
 ```
 
@@ -101,7 +101,7 @@ Run this once before the first conversion. It reads the custom chest menus out o
 /bge convert --input=./.output/oraxen-unprotected.zip
 ```
 
-Use the same path in `--input` that you set for `pack.generation.unprotected-location`. Running `/bge convert` without arguments opens a panel where you pick the source plugin and settings instead.
+Use the same path in `--input` that you set for `pack.output.unprotected-location`. Running `/bge convert` without arguments opens a panel where you pick the source plugin and settings instead.
 
 ### Collect the output
 

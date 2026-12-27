@@ -5,6 +5,11 @@ const sidebars = {
     "faq",
     {
       type: "category",
+      label: "🚚 Migration",
+      items: ["migration/nexo"],
+    },
+    {
+      type: "category",
       label: "🛠️ Tools",
       link: { type: "doc", id: "tools/index" },
       items: [
@@ -102,7 +107,14 @@ const sidebars = {
         "usage/commands",
         "usage/merging",
         "usage/hosting",
-        "usage/settings",
+        {
+          type: "category",
+          label: "⚙️ Settings",
+          link: { type: "doc", id: "usage/settings/index" },
+          items: [
+            "usage/settings/protection",
+          ],
+        },
       ],
     },
     {
@@ -126,6 +138,7 @@ const sidebars = {
         "compatibility/executableitems",
         "compatibility/worldedit",
         "compatibility/mineresetlite",
+        "compatibility/texteffects",
         {
           type: "category",
           label: "🧱 Bedrock",
@@ -157,7 +170,6 @@ const sidebars = {
           label: "📂 Archives",
           link: { type: "doc", id: "compatibility/archives/index" },
           items: [
-            "compatibility/archives/texteffects/index",
             "compatibility/archives/bossshoppro",
             "compatibility/archives/cratereloaded",
             "compatibility/archives/trmenu",

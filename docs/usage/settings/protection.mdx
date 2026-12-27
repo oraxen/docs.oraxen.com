@@ -1,0 +1,113 @@
+---
+title: "🛡️ Protection"
+description: "Oraxen resource pack protection settings."
+---
+
+import { Callout, Details } from '@site/src/components/Compat'
+
+# 🛡️ Protection
+
+## Overview
+
+Resource pack protection makes assets inside the resource pack harder to inspect or extract.
+
+<Callout type="note">
+  Pack protection can be bypassed. We can only make it harder.
+</Callout>
+
+## Path obfuscation
+
+Path obfuscation renames assets inside the resource pack so folders and files are harder to browse.
+
+```yaml
+pack:
+  protection:
+    obfuscation:
+      type: NONE
+```
+
+- `NONE` keeps original file paths and namespaces readable.
+- `SIMPLE` renames model, texture, and sound file paths while keeping their namespaces.
+- `FULL` renames both file paths and namespaces.
+
+<Details>
+<summary id="path-obfuscation-details"><strong>Technical details</strong></summary>
+
+Oraxen rewrites references in JSON files across models, item definitions, sounds, and atlases to match the renamed files.
+
+If an atlas uses source types other than `single` or `directory`, Oraxen keeps texture paths readable so atlas lookups continue to work. Equipment textures under `entity/equipment/` and untracked vanilla models or sounds keep their original paths.
+</Details>
+
+## Replacement
+
+Replacement makes `.json` and `.mcmeta` files harder to read in the downloaded ZIP. It works with any path obfuscation setting and defaults to `false`.
+
+```yaml
+pack:
+  protection:
+    replacement: true
+```
+
+Oraxen writes each character in keys and string values as a Unicode escape. For example, a font provider with `{"chars":["0"],"height":40}` appears in the ZIP as follows.
+
+```json
+{"\u0063\u0068\u0061\u0072\u0073":["\u0030"],"\u0068\u0065\u0069\u0067\u0068\u0074":40}
+```
+
+Minecraft and other JSON readers decode these escapes automatically. Numbers, booleans and `null` keep their original form. Escaping strings increases the uncompressed file size and can increase the download size.
+
+## Size spoofing
+
+Size spoofing makes the pack ZIP harder to open with regular zip tools, while Minecraft still loads it normally.
+
+```yaml
+pack:
+  protection:
+    size-spoofing: false
+```
+
+## Texture scrambling
+
+Texture scrambling shuffles the pixels of individual textures in the downloaded ZIP so the artwork is not directly reusable, while Minecraft restores the original textures when players load the pack.
+
+<Callout type="important">
+  Requires `Minecraft 1.21.4+`.
+</Callout>
+
+<Callout type="warning">
+  This setting is experimental. The extra palette files increase the pack download size.
+</Callout>
+
+```yaml
+experimental:
+  pack:
+    protection:
+      texture-scrambling: false
+```
+
+![Amethyst and amethyst ore textures in the pack ZIP with scrambling off and on](/assets/protection/texture-scrambling-zip.png)
+
+![Amethyst in Minecraft with scrambling off and on](/assets/protection/texture-scrambling-ingame.png)
+
+<Details>
+<summary id="texture-scrambling-details"><strong>Technical details</strong></summary>
+
+Oraxen shuffles pixel positions and uses Minecraft's built-in `paletted_permutations` atlas support to reconstruct the original pixels on the client.
+
+- Applies to Minecraft 1.21.4 and above pack targets.
+- Requires `SPRITE` atlases (`pack.generation.atlas.type: SPRITE`). If `blocks.json` or `items.json` contains atlas sources other than `single`, Oraxen skips texture scrambling for that pack.
+- Scrambles static `16x16` and `32x32` model textures referenced by models and those atlases.
+- Keeps original pixels for animated textures, images with `.png.mcmeta` metadata, textures replaced by overlays, vanilla textures, and textures referenced outside models such as fonts, GUIs, entities, particles, trims, and palettes.
+</Details>
+
+## Unprotected export
+
+If you use external tools such as [BedrockGen](/compatibility/bedrock/bedrockgen/usage) or need a readable copy of the generated pack, configure `pack.output.unprotected-location`.
+
+```yaml
+pack:
+  output:
+    unprotected-location: ""
+```
+
+Oraxen writes this ZIP before path obfuscation, texture scrambling, replacement, and size spoofing run. Oraxen does not upload or send this file to players. Place the output path outside `plugins/Oraxen/pack` so Oraxen does not import it on a later build.
